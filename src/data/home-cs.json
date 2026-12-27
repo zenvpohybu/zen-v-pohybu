@@ -1,0 +1,68 @@
+{
+  "tagline": "být sám se sebou – otevřít se a sdílet – nechat plynout emoce – naslouchat gestům těla",
+  "hero": {
+    "eyebrow": "BONG! Life Zen",
+    "title": "Zen v pohybu",
+    "cta": "Prohlédnout akce",
+    "secondary": "Kontaktujte nás"
+  },
+  "about": {
+    "eyebrow": "BONG",
+    "title": "BONG znamená",
+    "text": [
+      "být sám se sebou – otevřít se a sdílet – nechat plynout emoce – naslouchat gestům těla",
+      "nebo také",
+      "být v přítomném okamžiku – otevřít se samoléčení – nechat plynout životní energii – porozumět gestům těla"
+    ]
+  },
+  "offer": {
+    "title": "O nás",
+    "items": [
+      {
+        "title": "Milada",
+        "image": "/images/milada.jpg",
+        "text": "Jmenuji se Milada. V životě se mi dařilo, všechno šlo skoro samo, akorát partnerský vztah se nějak nepovedl. Asi před šesti lety jsem si uvědomila, že radosti ze života nemám mnoho. Bylo třeba něco změnit, především sebe. Začali mi do života přicházet lidé, kteří mi v tom byli nápomocni. A tak jsem se souhrou okolností seznámila se Zuzkou, která mě přivedla ke cvičením TČM. Práce s tělem je mi blízká, možná i proto, že mám vystudovaný tělocvik a biologii (učitelství pro SŠ). Absolvovala jsem několik víkendových workshopů a osmnáctidenní pobyt se Shunyo v Číně. Asi mě nepřestane fascinovat, jak ta bláznivá cvičení účinkují a jak na sobě člověk během krátké doby pozoruje změny. Svalová tenze povolila, uvolnila se ramena, zvětšila flexibilita… Vyzdravilo se nejen tělo, ale získala jsem také vnitřní klid a odvahu k zásadním životním změnám – během jednoho roku jsem opustila „zaměstnání snů“ (práci učitelky na gymnáziu v Boskovicích), navázala nový vztah a nakonec i odešla z domova. Na prahu padesátky začínám nový život, radostnější a spojený s TČM."
+      },
+      {
+        "title": "Zuza",
+        "image": "/images/zuza.jpg",
+        "text": "Můj život nabral jiný směr poté, co jsem pečovala o velmi nemocnou mámu, která po několika měsících zemřela. Tato zkušenost změnila můj pohled na vše – život, vztahy, úspěch, kariéru… Náhodně jsem v Číně narazila na Shunyo a komunitu lidí, kteří kladou péči o sebe skrze meditace, cvičení a tradiční čínskou medicínu na první místo. Během první společné meditace jsem vybrečela všechny slzy, na které nebyl během péče o mámu prostor ani energie. Poté jsem absolvovala několik vícedenních kurzů se Shunyo v Číně, uspořádala její čtyřdenní workshop v Česku a na něj navazuji pravidelnými víkendovými workshopy. Každodenní vlastní praxe mi přináší jak harmonizaci těla (fungující zažívání, ohebné tělo), tak mysli (ukotvení v sobě, jiný náhled na stresové situace a jejich zvládání). S radostí a zvědavostí pomáhám dalším lidem objevovat jednoduché cviky, které odstraňují jejich fyzické obtíže a pomáhají jim objevovat životní lehkost a spokojenost."
+      },
+      {
+        "title": "O čínské lektorce Shunyo",
+        "image": "/images/shunyo.jpg",
+        "text": "V roce 2009 se začala učit od Sandeshe, zakladatele zenové samoléčebné aktivity životní energie. Po letech nespavosti na Sandeshově dvoudenním workshopu vyléčila svůj dlouholetý problém a tento zážitek převrátil její chápání „sebeléčení těla a mysli“. Od té doby sama učí. Její „umění rekonstrukce života“ je založeno na tom mít ráda sama sebe a být sama sebou – ale mít ráda sama sebe je schopnost, kterou je třeba se naučit. Věří, že pokud opravdu najdeš tu „správnou“ metodu, první věc, kterou je třeba změnit, je tělo. Tělo se nemůže změnit „kázáním“, „uvažováním“ nebo „mistrům“. Pouze skutečným pochopením fungování vlastního těla a praktikováním cvičení se tělo okamžitě změní. Když se změní tělo, zlepší se energie přirozeně se objeví odpověď na řešení potíží – každý má odpověď ve svém těle a nemusí se spoléhat na druhé.\nWebové stránky komunity, se kterou Shunyo udržitelně žije v přírodě fujianských hor, nejsou moc updatované – v Číně se používá sociální síť WeChat, kde publikují veškeré své aktivity (na jejich WeChatový kanál se můžeš podívat [tady](https://mp.weixin.qq.com/s/tMEZMxFgvbQxsIeTvhG1og))."
+      }
+    ]
+  },
+  "upcoming": {
+    "title": "Nejbližší akce",
+    "all": "Všechny akce"
+  },
+  "faq": {
+    "title": "Časté dotazy",
+    "items": [
+      {
+        "q": "Co si obléct?",
+        "a": "Pohodlné oblečení, jako na jógu nebo tanec."
+      },
+      {
+        "q": "Co si vzít s sebou?",
+        "a": "K meditaci nepotřebujete nic. Pokud jste zimomřivější, pro klidové fáze si můžete půjčit dečku. Čaj a voda jsou volně k dispozici."
+      },
+      {
+        "q": "Je aktivní meditace pro mě?",
+        "a": "Aktivní meditace je vhodná pro všechny, kromě žen v prvním trimestru těhotenství."
+      },
+      {
+        "q": "Proč zkusit aktivní meditace?",
+        "a": "Aktivní meditace pracují s vědomím, nevědomím, emocemi a vnímáním pomocí těla. Pokud jste zkusili jiné druhy meditací a myšlenky vám neustále vířily v hlavě, dynamická meditace může být tou správnou cestou. Díky pohybu a dechu je jednodušší se soustředit na vnitřní prožívání. Po skončení si můžete myšlenky srovnat sdílením ve skupině nebo zápisem do deníku. Pokud si pořád nejste jistí, ozvěte se a vaše otázky probereme. :)"
+      }
+    ]
+  },
+  "question": {
+    "title": "Napadá tě jiný dotaz?",
+    "text": "Pokud si pořád nejste jistí nebo se chcete na cokoliv doptat, napište nám.",
+    "submit": "Odeslat dotaz"
+  }
+}

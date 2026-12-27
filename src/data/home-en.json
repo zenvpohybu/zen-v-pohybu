@@ -1,0 +1,68 @@
+{
+  "tagline": "being with yourself – opening up and sharing – letting emotions flow – listening to the gestures of the body",
+  "hero": {
+    "eyebrow": "BONG! Life Zen",
+    "title": "Zen v pohybu",
+    "cta": "Browse events",
+    "secondary": "Contact us"
+  },
+  "about": {
+    "eyebrow": "BONG",
+    "title": "BONG stands for",
+    "text": [
+      "being with yourself – opening up and sharing – letting emotions flow – listening to the gestures of the body",
+      "or also",
+      "being in the present moment – opening up to self-healing – letting life energy flow – understanding the gestures of the body"
+    ]
+  },
+  "offer": {
+    "title": "About Us",
+    "items": [
+      {
+        "title": "Milada",
+        "image": "/images/milada.jpg",
+        "text": "My name is Milada. Life had generally gone well for me, almost everything came easily, except my romantic relationships never quite worked out. About six years ago I realized I didn't have much joy in my life. Something needed to change, especially myself. People who could help me with that started coming into my life. Through a chain of circumstances I met Zuzka, who introduced me to BONG exercises. Working with the body feels natural to me, maybe partly because I studied physical education and biology (a teaching qualification for secondary schools). I've completed several weekend workshops and an eighteen-day retreat with Shunyo in China. I don't think I'll ever stop being fascinated by how these seemingly crazy exercises work, and how quickly you notice changes in yourself. My muscle tension eased, my shoulders relaxed, my flexibility increased… It wasn't just my body that got healthier — I also gained inner peace and the courage to make major life changes. Within a single year I left my “dream job” (teaching at a grammar school in Boskovice), started a new relationship, and eventually moved out of my family home. On the threshold of turning fifty, I'm starting a new, happier life connected with taking care of my vital powers."
+      },
+      {
+        "title": "Zuza",
+        "image": "/images/zuza.jpg",
+        "text": "My life took a different direction after I cared for my very ill mother, who died a few months later. That experience changed how I saw everything – life, relationships, success, career… By chance I came across Shunyo and a community of people in China who put self-care through meditation, exercise and care for life. During our first meditation together, I cried out all the tears for which there had been no room or energy while I was caring for my mother. After that I completed several multi-day courses with Shunyo in China, organized her four-day workshop in the Czech Republic, and have continued it with regular weekend workshops ever since. My daily personal practice brings harmony to both my body (smooth digestion, a supple body) and my mind (feeling grounded, a different perspective on stressful situations and how to handle them). With joy and curiosity, I help other people discover simple exercises that relieve their physical difficulties and help them find lightness and contentment in life."
+      },
+      {
+        "title": "About the Chinese teacher Shunyo",
+        "image": "/images/shunyo.jpg",
+        "text": "In 2009 she began studying under Sandesh, the founder of a Zen self-healing life-energy practice. After years of insomnia, a two-day workshop with Sandesh cured her long-standing problem, and that experience transformed her understanding of “healing the body and mind.” She has been teaching on her own ever since. Her “art of reconstructing life” is based on loving and being yourself – but loving yourself is a skill that has to be learned. She believes that once you truly find the “right” method, the first thing that needs to change is the body. The body cannot be changed by “preaching,” “thinking about it,” or “masters.” Only by truly understanding how your own body works, and by practicing the exercises, will the body change immediately. When the body changes, the energy improves and the answer to resolving your difficulties naturally appears – everyone has the answer within their own body and doesn't need to rely on others.\nThe website of the community with which Shunyo sustainably lives in the natural surroundings of the Fujian mountains isn't updated very often – in China the social network WeChat is used instead, where they publish all their activities (you can check out their WeChat channel [here](https://mp.weixin.qq.com/s/tMEZMxFgvbQxsIeTvhG1og))."
+      }
+    ]
+  },
+  "upcoming": {
+    "title": "Upcoming events",
+    "all": "All events"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "items": [
+      {
+        "q": "What to wear?",
+        "a": "Comfortable clothing, like for yoga or dance."
+      },
+      {
+        "q": "What to bring?",
+        "a": "You don't need anything for the meditation. If you tend to feel the cold, you can borrow a blanket for the quiet phases. Tea and water are freely available."
+      },
+      {
+        "q": "Is active meditation for me?",
+        "a": "Active meditation is suitable for everyone, except women in the first trimester of pregnancy."
+      },
+      {
+        "q": "Why try active meditation?",
+        "a": "Active meditations work with the conscious mind, the unconscious, emotions and perception through the body. If you've tried other kinds of meditation and your thoughts kept spinning in your head, dynamic meditation might be the right path for you. Movement and breath make it easier to focus on your inner experience. Afterwards, you can process your thoughts by sharing in the group or writing in a journal. If you're still not sure, get in touch and we'll talk through your questions. :)"
+      }
+    ]
+  },
+  "question": {
+    "title": "Have another question?",
+    "text": "If you're still not sure or would like to ask anything else, send us a message.",
+    "submit": "Send question"
+  }
+}

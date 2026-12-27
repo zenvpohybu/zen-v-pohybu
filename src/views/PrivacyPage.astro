@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const isCs = lang === 'cs';
+const addressOneLine = contact.address.split('\n').filter(Boolean).join(', ');
+const phoneHref = `tel:${contact.phone.replace(/\s+/g, '')}`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={isCs ? 'Zásady ochrany osobních údajů' : 'Privacy Policy'}
+  description={
+    isCs
+      ? 'Informace o zpracování osobních údajů na webu Zen v pohybu.'
+      : 'Information about personal data processing on the Zen v pohybu website.'
+  }
+>
+  <PageHero
+    eyebrow="Zen v pohybu"
+    title={isCs ? 'Zásady ochrany osobních údajů' : 'Privacy Policy'}
+    text={
+      isCs
+        ? 'Přehledné informace o tom, jaké osobní údaje zpracováváme a jaká máte práva.'
+        : 'A clear overview of what personal data we process and what rights you have.'
+    }
+  />
+
+  <section class="section">
+    <div class="container--narrow prose privacy">
+      {
+        isCs ? (
+          <>
+            <h2>1. Správce osobních údajů</h2>
+            <p>
+              Správcem osobních údajů zpracovávaných prostřednictvím webových stránek projektu
+              <strong>Zen v pohybu</strong> je:
+            </p>
+            <ul>
+              <li><strong>Obchodní název / jméno:</strong> {contact.company}</li>
+              <li><strong>IČO:</strong> {contact.ico}</li>
+              <li><strong>Sídlo:</strong> {addressOneLine}</li>
+              <li><strong>E-mail:</strong> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li><strong>Telefon:</strong> <a href={phoneHref}>{contact.phone}</a></li>
+            </ul>
+
+            <h2>2. Jaké údaje zpracováváme a za jakým účelem</h2>
+            <p>Na těchto webových stránkách zpracováváme pouze údaje, které nám sami dobrovolně odešlete prostřednictvím formulářů:</p>
+            <ul>
+              <li>
+                <strong>Kontaktní formulář („Napadá tě jiný dotaz?“):</strong> vaše e-mailová adresa a text dotazu.
+                Údaje zpracováváme za účelem zodpovězení vašeho dotazu a navázání komunikace (právním základem je oprávněný zájem správce, případně jednání o uzavření smlouvy dle čl. 6 odst. 1 písm. b) a f) GDPR).
+              </li>
+              <li>
+                <strong>Přihláška na akci:</strong> vaše e-mailová adresa a informace o vybrané akci.
+                Údaje zpracováváme za účelem vyřízení vaší nezávazné či závazné přihlášky a zaslání praktických informací k danému kurzu nebo workshopu (čl. 6 odst. 1 písm. b) GDPR).
+              </li>
+            </ul>
+
+            <h2>3. Doba uchování údajů</h2>
+            <p>
+              Osobní údaje uchováváme pouze po dobu nezbytně nutnou ke splnění účelu, pro který byly shromážděny –
+              zpravidla po dobu vyřízení dotazu nebo konání příslušné akce a navazující komunikace, nejdéle však po dobu
+              3 let od posledního kontaktu, pokud právní předpisy nevyžadují delší uchování.
+            </p>
+
+            <h2>4. Zpracovatel údajů (hosting a formuláře)</h2>
+            <p>
+              Pro provoz webových stránek (hosting) a technické odbavení odeslaných formulářů využíváme službu
+              <strong>Netlify, Inc.</strong> (512 2nd Street, Suite 200, San Francisco, CA 94107, USA), která vystupuje
+              jako zpracovatel osobních údajů. Přenos dat mimo EU je zabezpečen v souladu s GDPR prostřednictvím
+              standardních smluvních doložek Evropské komise, případně rámce EU–U.S. Data Privacy Framework.
+            </p>
+            <p>Vaše osobní údaje neprodáváme ani neposkytujeme žádným dalším třetím stranám pro marketingové účely.</p>
+
+            <h2>5. Cookies a měření návštěvnosti</h2>
+            <p>
+              Tento web nepoužívá reklamní ani sledovací cookies a nevyužívá analytické nástroje třetích stran.
+              Z tohoto důvodu není na stránkách zobrazena cookie lišta.
+            </p>
+
+            <h2>6. Vaše práva</h2>
+            <p>Podle nařízení GDPR máte v souvislosti se zpracováním svých osobních údajů právo:</p>
+            <ul>
+              <li>požadovat přístup ke svým osobním údajům,</li>
+              <li>požadovat opravu nepřesných údajů nebo jejich doplnění,</li>
+              <li>požadovat výmaz údajů („právo být zapomenut“), pokud pominul důvod jejich zpracování,</li>
+              <li>požadovat omezení zpracování,</li>
+              <li>vznést námitku proti zpracování založenému na oprávněném zájmu,</li>
+              <li>na přenositelnost údajů,</li>
+              <li>
+                podat stížnost u dozorového úřadu, kterým je v České republice{' '}
+                <a href="https://uoou.gov.cz/" target="_blank" rel="noopener noreferrer">
+                  Úřad pro ochranu osobních údajů (ÚOOÚ)
+                </a>
+                .
+              </li>
+            </ul>
+
+            <h2>7. Kontakt pro uplatnění práv</h2>
+            <p>
+              S jakýmkoliv dotazem ohledně ochrany osobních údajů nebo žádostí o uplatnění vašich práv se na nás
+              kdykoliv obraťte na e-mailu <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+            </p>
+
+            <p class="privacy__updated">Poslední aktualizace: prosinec 2026</p>
+          </>
+        ) : (
+          <>
+            <h2>1. Data Controller</h2>
+            <p>
+              The controller of personal data processed through the <strong>Zen v pohybu</strong> website is:
+            </p>
+            <ul>
+              <li><strong>Business name / Name:</strong> {contact.company}</li>
+              <li><strong>ID No. (IČO):</strong> {contact.ico}</li>
+              <li><strong>Registered office:</strong> {addressOneLine}</li>
+              <li><strong>Email:</strong> <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+              <li><strong>Phone:</strong> <a href={phoneHref}>{contact.phone}</a></li>
+            </ul>
+
+            <h2>2. What data we process and why</h2>
+            <p>We only process personal data that you voluntarily submit to us through the forms on this website:</p>
+            <ul>
+              <li>
+                <strong>Contact form (“Have another question?”):</strong> your email address and the text of your message.
+                We process this data to answer your question and follow up with you (legal basis: legitimate interest or
+                pre-contractual steps under Art. 6(1)(b) and (f) GDPR).
+              </li>
+              <li>
+                <strong>Event registration form:</strong> your email address and the selected event details.
+                We process this data to handle your registration and send you practical information about the workshop or
+                course (Art. 6(1)(b) GDPR).
+              </li>
+            </ul>
+
+            <h2>3. Retention period</h2>
+            <p>
+              We keep personal data only for as long as necessary to fulfill the purpose for which it was collected —
+              typically until your inquiry is answered or the relevant event has taken place, and for no longer than
+              3 years after the last contact, unless a longer period is required by law.
+            </p>
+
+            <h2>4. Data processor (hosting and forms)</h2>
+            <p>
+              For website hosting and technical processing of submitted forms, we use <strong>Netlify, Inc.</strong>
+              (512 2nd Street, Suite 200, San Francisco, CA 94107, USA), acting as our data processor. Any transfers of
+              personal data outside the EU are safeguarded in accordance with GDPR through the European Commission’s
+              Standard Contractual Clauses or the EU–U.S. Data Privacy Framework.
+            </p>
+            <p>We do not sell your personal data or share it with third parties for marketing purposes.</p>
+
+            <h2>5. Cookies and analytics</h2>
+            <p>
+              This website does not use advertising or tracking cookies and does not run third-party analytics tools.
+              Accordingly, no cookie consent banner is displayed.
+            </p>
+
+            <h2>6. Your rights</h2>
+            <p>Under the GDPR, you have the right to:</p>
+            <ul>
+              <li>request access to your personal data,</li>
+              <li>request rectification of inaccurate or incomplete data,</li>
+              <li>request erasure of your data (“right to be forgotten”) where processing is no longer justified,</li>
+              <li>request restriction of processing,</li>
+              <li>object to processing based on legitimate interest,</li>
+              <li>request data portability,</li>
+              <li>
+                lodge a complaint with the supervisory authority, which in the Czech Republic is the{' '}
+                <a href="https://uoou.gov.cz/" target="_blank" rel="noopener noreferrer">
+                  Office for Personal Data Protection (ÚOOÚ)
+                </a>
+                .
+              </li>
+            </ul>
+
+            <h2>7. Contact</h2>
+            <p>
+              If you have any questions about data protection or wish to exercise your rights, please contact us at{' '}
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+            </p>
+
+            <p class="privacy__updated">Last updated: December 2026</p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy h2 {
+    font-size: 1.5rem;
+    margin-top: 2.25rem;
+    margin-bottom: 0.65rem;
+  }
+  .privacy h2:first-child {
+    margin-top: 0;
+  }
+  .privacy ul {
+    padding-left: 1.25rem;
+    margin: 0 0 1.25rem;
+  }
+  .privacy li {
+    margin-bottom: 0.45rem;
+  }
+  .privacy li::marker {
+    color: var(--c-accent);
+  }
+  .privacy a {
+    border-bottom: 1px solid var(--c-accent);
+    text-decoration: none;
+  }
+  .privacy a:hover {
+    border-color: var(--c-brown);
+  }
+  .privacy__updated {
+    margin-top: 2.5rem;
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+</style>

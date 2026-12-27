@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { routes, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<BaseLayout lang={lang} title={t.thanks.title}>
+  <section class="thanks">
+    <div class="container--narrow reveal">
+      <img src="/favicon.svg" alt="" width="88" height="88" />
+      <h1>{t.thanks.title}</h1>
+      <p>{t.thanks.text}</p>
+      <a href={routes[lang].home} class="btn">{t.thanks.back}</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .thanks {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding-block: 5rem;
+    background: linear-gradient(180deg, var(--c-bg), var(--c-cream));
+  }
+  .thanks img {
+    margin: 0 auto 1.5rem;
+  }
+  .thanks p {
+    margin-bottom: 2rem;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+import { routes, useT, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+// Netlify Forms: formulář je rozpoznán při nasazení podle atributu data-netlify
+---
+
+<section class="section section--cream" id="dotaz">
+  <div class="container--narrow">
+    <div class="section-head reveal">
+      <h2>{t.question.title}</h2>
+      <hr class="divider" />
+      <p>{t.question.text}</p>
+    </div>
+    <form
+      class="form question-form reveal"
+      name="dotaz"
+      method="POST"
+      action={routes[lang].thanks}
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+    >
+      <input type="hidden" name="form-name" value="dotaz" />
+      <input type="hidden" name="jazyk" value={lang} />
+      <p class="hidden"><label>Nevyplňovat: <input name="bot-field" /></label></p>
+      <div class="form__row">
+        <label for="q-email">{t.question.email}</label>
+        <input id="q-email" type="email" name="email" required autocomplete="email" placeholder={t.question.emailPh} />
+      </div>
+      <div class="form__row">
+        <label for="q-message">{t.question.message}</label>
+        <textarea id="q-message" name="dotaz" required placeholder={t.question.messagePh}></textarea>
+      </div>
+      <button class="btn" type="submit">{t.question.submit}</button>
+      <p class="form__notice">
+        {t.privacy.noticeBefore}<a href={routes[lang].privacy}>{t.privacy.link}</a>{t.privacy.noticeAfter}
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .question-form {
+    background: var(--c-bg);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    border-radius: var(--radius);
+  }
+  .form__notice {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+  .form__notice a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+</style>

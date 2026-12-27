@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Kořen webu přesměruje na českou verzi
+[[redirects]]
+  from = "/"
+  to = "/cs/"
+  status = 302
+
+# Zkratka pro českou stránku zásad ochrany osobních údajů
+[[redirects]]
+  from = "/ochrana-osobnich-udaju"
+  to = "/cs/ochrana-osobnich-udaju/"
+  status = 301
+
+[[redirects]]
+  from = "/ochrana-osobnich-udaju/"
+  to = "/cs/ochrana-osobnich-udaju/"
+  status = 301

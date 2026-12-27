@@ -1,0 +1,113 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SignupForm from '../components/SignupForm.astro';
+import { formatDate, routes, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  entry: CollectionEntry<'events'>;
+}
+const { lang, entry } = Astro.props;
+const t = useT(lang);
+const { title, date, location, image, excerpt, signup } = entry.data;
+const { Content } = await render(entry);
+const dateStr = formatDate(date, lang);
+---
+
+<BaseLayout lang={lang} title={title} description={excerpt}>
+  <article class="event">
+    <header class="event__head">
+      <div class="container--narrow reveal">
+        <a href={routes[lang].events} class="event__back">{t.events.back}</a>
+        <h1>{title}</h1>
+        <dl class="event__meta">
+          <div><dt>{t.events.date}</dt><dd><time datetime={date.toISOString()}>{dateStr}</time></dd></div>
+          <div><dt>{t.events.location}</dt><dd>{location}</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <div class="container--narrow">
+      <img class="event__img reveal" src={image ?? '/images/placeholder.svg'} alt="" width="1200" height="800" />
+      <div class="prose reveal">
+        <p class="lead">{excerpt}</p>
+        <Content />
+      </div>
+      {signup && (
+        <div class="reveal">
+          <SignupForm lang={lang} eventTitle={title} eventDate={dateStr} />
+        </div>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .event {
+    padding-bottom: clamp(4rem, 8vw, 7rem);
+  }
+  .event__head {
+    background: linear-gradient(180deg, var(--c-bg), var(--c-cream));
+    padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(6rem, 12vw, 9rem);
+    text-align: center;
+  }
+  .event__head h1 {
+    font-size: clamp(2.2rem, 4vw + 1rem, 3.8rem);
+  }
+  .event__back {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .event__back:hover {
+    color: var(--c-brown-dark);
+  }
+  .event__meta {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem 3rem;
+    margin: 1.5rem 0 0;
+  }
+  .event__meta dt {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.75;
+  }
+  .event__meta dd {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    color: var(--c-brown-dark);
+  }
+  .event__img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-top: clamp(-7rem, -10vw, -4rem);
+    box-shadow: var(--shadow);
+  }
+  .prose {
+    margin-block: 3rem;
+  }
+  .prose .lead {
+    font-size: 1.2rem;
+    color: var(--c-brown-dark);
+  }
+  .prose :global(h2) {
+    font-size: 2rem;
+    margin-top: 2rem;
+  }
+  .prose :global(ul) {
+    padding-left: 1.2rem;
+  }
+  .prose :global(li::marker) {
+    color: var(--c-accent);
+  }
+</style>

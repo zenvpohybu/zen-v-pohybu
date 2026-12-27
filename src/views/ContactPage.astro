@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { contact, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const phoneHref = `tel:${contact.phone.replace(/\s+/g, '')}`;
+const addressLines = contact.address.split('\n').filter(Boolean);
+---
+
+<BaseLayout lang={lang} title={t.contact.title}>
+  <PageHero eyebrow="Zen v pohybu" title={t.contact.title} text={t.contact.intro} />
+
+  <section class="section">
+    <div class="container--narrow contact">
+      <div class="contact__row reveal">
+        <span class="contact__label">{t.contact.email}</span>
+        <a class="contact__value" href={`mailto:${contact.email}`}>{contact.email}</a>
+      </div>
+
+      <div class="contact__row reveal">
+        <span class="contact__label">{t.contact.phone}</span>
+        <a class="contact__value" href={phoneHref}>{contact.phone}</a>
+      </div>
+
+      <div class="contact__row reveal">
+        <span class="contact__label">{t.contact.company}</span>
+        <div class="contact__value contact__text">
+          <p><strong>{contact.company}</strong></p>
+          <p>{t.contact.ico}: {contact.ico}</p>
+        </div>
+      </div>
+
+      <div class="contact__row reveal">
+        <span class="contact__label">{t.contact.address}</span>
+        <p class="contact__value contact__text">
+          {addressLines.map((line, i) => (
+            <>
+              {line}
+              {i < addressLines.length - 1 && <br />}
+            </>
+          ))}
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact {
+    display: grid;
+    gap: 0;
+  }
+  .contact__row {
+    display: grid;
+    grid-template-columns: 12rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem 2rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid rgba(142, 88, 54, 0.2);
+  }
+  .contact__row:last-child {
+    border-bottom: 1px solid rgba(142, 88, 54, 0.2);
+  }
+  .contact__label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-brown);
+    opacity: 0.75;
+  }
+  .contact__value {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--c-brown-dark);
+    margin: 0;
+    justify-self: start;
+  }
+  a.contact__value {
+    text-decoration: none;
+    border-bottom: 1.5px solid var(--c-accent);
+    padding-bottom: 2px;
+    transition: border-color 0.25s;
+  }
+  a.contact__value:hover {
+    border-color: var(--c-brown);
+  }
+  .contact__text p {
+    margin: 0;
+  }
+  .contact__text p + p {
+    margin-top: 0.25rem;
+    font-size: 1.05rem;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 600px) {
+    .contact__row {
+      grid-template-columns: 1fr;
+      padding-block: 1.35rem;
+    }
+    .contact__value {
+      font-size: 1.125rem;
+    }
+  }
+</style>

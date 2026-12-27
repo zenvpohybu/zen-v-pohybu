@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+}
+const { eyebrow, title, text } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container reveal">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {text && <p>{text}</p>}
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem);
+    text-align: center;
+    background: linear-gradient(180deg, var(--c-bg) 0%, var(--c-cream) 100%);
+  }
+  .page-hero p {
+    max-width: 600px;
+    margin-inline: auto;
+  }
+</style>

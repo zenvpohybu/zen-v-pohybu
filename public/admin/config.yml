@@ -1,0 +1,177 @@
+# Decap CMS – konfigurace redakčního systému
+# Dokumentace: https://decapcms.org/docs/
+
+backend:
+  name: git-gateway        # přihlášení přes Netlify Identity
+  branch: main
+
+# Pro lokální úpravy bez přihlášení: spusťte `npx decap-server` a otevřete http://localhost:4321/admin/
+local_backend: true
+
+locale: cs
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+i18n:
+  structure: multiple_folders   # src/content/events/cs/..., src/content/events/en/...
+  locales: [cs, en]
+  default_locale: cs
+
+collections:
+  - name: events
+    label: Akce
+    label_singular: Akce
+    folder: src/content/events
+    create: true
+    slug: "{{slug}}"
+    i18n: true
+    sortable_fields: [date, title]
+    summary: "{{date | date('DD.MM.YYYY')}} – {{title}}"
+    fields:
+      - { label: Název, name: title, widget: string, i18n: true }
+      - { label: Datum, name: date, widget: datetime, date_format: "DD.MM.YYYY", time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
+      - { label: Místo, name: location, widget: string, i18n: true }
+      - { label: Obrázek, name: image, widget: image, required: false, i18n: duplicate }
+      - { label: Krátký popis (perex), name: excerpt, widget: text, i18n: true }
+      - { label: Povolit přihlášení, name: signup, widget: boolean, default: true, i18n: duplicate }
+      - { label: Text akce, name: body, widget: markdown, i18n: true }
+
+  - name: settings
+    label: Nastavení webu
+    editor:
+      preview: false
+    files:
+      - name: contact
+        label: Kontaktní údaje
+        file: src/data/contact.json
+        fields:
+          - { label: Obchodní název / jméno správce, name: company, widget: string }
+          - { label: IČO, name: ico, widget: string }
+          - { label: E-mail, name: email, widget: string }
+          - { label: Telefon, name: phone, widget: string }
+          - { label: Sídlo / adresa (nový řádek rozdělí řádky na webu), name: address, widget: text }
+
+      - name: home_cs
+        label: Úvodní stránka a FAQ (CZ)
+        file: src/data/home-cs.json
+        fields:
+          - { label: Krátký popis webu (hero i patička), name: tagline, widget: string }
+          - label: Úvodní sekce (Hero)
+            name: hero
+            widget: object
+            fields:
+              - { label: Horní štítek, name: eyebrow, widget: string, required: false }
+              - { label: Hlavní nadpis, name: title, widget: string }
+              - { label: Hlavní tlačítko, name: cta, widget: string }
+              - { label: Vedlejší tlačítko, name: secondary, widget: string }
+          - label: Sekce O nás
+            name: about
+            widget: object
+            fields:
+              - { label: Horní štítek, name: eyebrow, widget: string, required: false }
+              - { label: Nadpis, name: title, widget: string }
+              - label: Odstavce
+                name: text
+                widget: list
+                field: { label: Odstavec, name: paragraph, widget: text }
+          - label: Sekce Co nabízíme
+            name: offer
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - label: Položky nabídky
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Nadpis položky, name: title, widget: string }
+                  - { label: Fotka (volitelné), name: image, widget: image, required: false }
+                  - { label: Popis, name: text, widget: text }
+          - label: Sekce Nejbližší akce
+            name: upcoming
+            widget: object
+            fields:
+              - { label: Nadpis, name: title, widget: string }
+              - { label: Tlačítko pro všechny akce, name: all, widget: string }
+          - label: Časté dotazy (FAQ)
+            name: faq
+            widget: object
+            fields:
+              - { label: Nadpis sekce, name: title, widget: string }
+              - label: Otázky a odpovědi
+                name: items
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: Otázka, name: q, widget: string }
+                  - { label: Odpověď, name: a, widget: text }
+          - label: Formulář pro jiný dotaz
+            name: question
+            widget: object
+            fields:
+              - { label: Nadpis formuláře, name: title, widget: string }
+              - { label: Krátký text pod nadpisem, name: text, widget: text }
+              - { label: Text tlačítka Odeslat, name: submit, widget: string }
+
+      - name: home_en
+        label: Úvodní stránka a FAQ (EN)
+        file: src/data/home-en.json
+        fields:
+          - { label: Short site description (hero & footer), name: tagline, widget: string }
+          - label: Hero section
+            name: hero
+            widget: object
+            fields:
+              - { label: Top label, name: eyebrow, widget: string, required: false }
+              - { label: Main heading, name: title, widget: string }
+              - { label: Primary button, name: cta, widget: string }
+              - { label: Secondary button, name: secondary, widget: string }
+          - label: About section
+            name: about
+            widget: object
+            fields:
+              - { label: Top label, name: eyebrow, widget: string, required: false }
+              - { label: Heading, name: title, widget: string }
+              - label: Paragraphs
+                name: text
+                widget: list
+                field: { label: Paragraph, name: paragraph, widget: text }
+          - label: What we offer section
+            name: offer
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - label: Offer items
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Item title, name: title, widget: string }
+                  - { label: Photo (optional), name: image, widget: image, required: false }
+                  - { label: Description, name: text, widget: text }
+          - label: Upcoming events section
+            name: upcoming
+            widget: object
+            fields:
+              - { label: Heading, name: title, widget: string }
+              - { label: All events button, name: all, widget: string }
+          - label: Frequently asked questions (FAQ)
+            name: faq
+            widget: object
+            fields:
+              - { label: Section heading, name: title, widget: string }
+              - label: Questions & answers
+                name: items
+                widget: list
+                summary: "{{fields.q}}"
+                fields:
+                  - { label: Question, name: q, widget: string }
+                  - { label: Answer, name: a, widget: text }
+          - label: Additional question form
+            name: question
+            widget: object
+            fields:
+              - { label: Form heading, name: title, widget: string }
+              - { label: Intro text below heading, name: text, widget: text }
+              - { label: Submit button label, name: submit, widget: string }

@@ -1,0 +1,72 @@
+---
+import { routes, useT, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  eventTitle: string;
+  eventDate: string;
+}
+const { lang, eventTitle, eventDate } = Astro.props;
+const t = useT(lang);
+---
+
+<div class="signup" id="prihlaska">
+  <h3>{t.signup.title}</h3>
+  <p>{t.signup.text}</p>
+  <form
+    class="form"
+    name="prihlaska-akce"
+    method="POST"
+    action={routes[lang].thanks}
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+  >
+    <input type="hidden" name="form-name" value="prihlaska-akce" />
+    <input type="hidden" name="akce" value={`${eventTitle} (${eventDate})`} />
+    <input type="hidden" name="jazyk" value={lang} />
+    <p class="hidden"><label>Nevyplňovat: <input name="bot-field" /></label></p>
+    <div class="form__row">
+      <label for="s-email">{t.signup.email}</label>
+      <div class="signup__inline">
+        <input id="s-email" type="email" name="email" required autocomplete="email" placeholder={t.signup.emailPh} />
+        <button class="btn" type="submit">{t.signup.submit}</button>
+      </div>
+    </div>
+    <p class="form__notice">
+      {t.privacy.noticeBefore}<a href={routes[lang].privacy}>{t.privacy.link}</a>{t.privacy.noticeAfter}
+    </p>
+  </form>
+</div>
+
+<style>
+  .signup {
+    background: var(--c-peach);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .signup__inline {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .signup__inline input {
+    flex: 1;
+    min-width: 0;
+  }
+  .form__notice {
+    margin: 0.25rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.85;
+  }
+  .form__notice a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (max-width: 520px) {
+    .signup__inline {
+      flex-direction: column;
+    }
+    .signup__inline .btn {
+      width: 100%;
+    }
+  }
+</style>

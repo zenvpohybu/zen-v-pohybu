@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EventCard from '../components/EventCard.astro';
+import { useT, type Lang } from '../i18n/ui';
+import { getEvents } from '../lib/events';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const events = await getEvents(lang);
+---
+
+<BaseLayout lang={lang} title={t.events.title}>
+  <PageHero eyebrow="Zen v pohybu" title={t.events.title} text={t.events.intro} />
+  <section class="section">
+    <div class="container events">
+      {events.length === 0 && <p class="empty">{t.events.empty}</p>}
+      {events.map((e) => <EventCard lang={lang} slug={e.slug} {...e.data} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .events {
+    display: grid;
+    gap: 2rem;
+    max-width: 980px;
+  }
+  .empty {
+    text-align: center;
+  }
+</style>
