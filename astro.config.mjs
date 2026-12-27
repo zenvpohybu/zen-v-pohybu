@@ -6,7 +6,10 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://zenvpohybu.cz',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: {
+    format: 'directory',
+    inlineStylesheets: 'always',
+  },
   integrations: [
     sitemap({
       filter: (page) =>
