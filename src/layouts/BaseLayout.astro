@@ -26,6 +26,27 @@ const altUrl = new URL(alternatePath(Astro.url.pathname, lang), Astro.site);
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#F4F0E7" />
+    <style is:inline>
+      html,
+      body {
+        margin: 0;
+        background: #f4f0e7;
+        color: #8e5836;
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      }
+      a {
+        color: inherit;
+      }
+      header a,
+      .logo {
+        text-decoration: none;
+        color: #6b3f24;
+      }
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+      }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="alternate" hreflang={otherLang} href={altUrl} />
