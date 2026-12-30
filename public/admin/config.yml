@@ -228,7 +228,7 @@ collections:
             fields:
               - { label: Jméno / nadpis, name: title, widget: string }
               - { label: Fotka (volitelné), name: image, widget: image, required: false }
-              - { label: Popis (podporuje odkazy ve formátu [text](url)), name: text, widget: text }
+              - { label: "Popis (podporuje odkazy ve formátu [text](url))", name: text, widget: text }
           - label: Doplňkové fotky pod medailonky
             name: photos
             widget: list
@@ -252,7 +252,7 @@ collections:
             fields:
               - { label: Name / heading, name: title, widget: string }
               - { label: Photo (optional), name: image, widget: image, required: false }
-              - { label: Description (supports [text](url) links), name: text, widget: text }
+              - { label: "Description (supports [text](url) links)", name: text, widget: text }
           - label: Additional photos below profiles
             name: photos
             widget: list
