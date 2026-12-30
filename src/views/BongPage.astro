@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { routes, useT, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const page = t.bongPage;
+const paragraphs = page.body
+  .split(/\n\s*\n/)
+  .map((p) => p.trim())
+  .filter(Boolean);
+---
+
+<BaseLayout lang={lang} title={page.title} description={page.intro}>
+  <PageHero eyebrow={page.eyebrow} title={page.title} text={page.intro} />
+
+  <section class="section">
+    <div class="container--narrow bong-content reveal">
+      {page.motto && <p class="bong-motto">{page.motto}</p>}
+      <div class="bong-body">
+        {paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+      <div class="bong-actions">
+        <a href={routes[lang].events} class="btn">{t.hero.cta}</a>
+        <a href={routes[lang].about} class="btn btn--ghost">{t.nav.about}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bong-content {
+    text-align: center;
+  }
+  .bong-motto {
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: 0.25em;
+    color: var(--c-brown-dark);
+    margin: 0 0 1.5rem;
+    font-weight: 500;
+  }
+  .bong-body {
+    max-width: 660px;
+    margin-inline: auto;
+    font-size: 1.125rem;
+    line-height: 1.8;
+  }
+  .bong-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 2.5rem;
+  }
+</style>

@@ -52,42 +52,60 @@ collections:
           - { label: Telefon, name: phone, widget: string }
           - { label: Sídlo / adresa (nový řádek rozdělí řádky na webu), name: address, widget: text }
 
+      - name: footer_cs
+        label: Patička / Footer (CZ)
+        file: src/data/footer-cs.json
+        fields:
+          - { label: Název webu v patičce, name: brandName, widget: string }
+          - { label: Krátký text pod názvem, name: tagline, widget: text }
+          - { label: Text autorských práv (za rokem a názvem), name: rights, widget: string }
+          - { label: Text odkazu na GDPR stránku, name: privacyLabel, widget: string }
+
+      - name: footer_en
+        label: Patička / Footer (EN)
+        file: src/data/footer-en.json
+        fields:
+          - { label: Brand name in footer, name: brandName, widget: string }
+          - { label: Short text below brand name, name: tagline, widget: text }
+          - { label: Copyright text (after year and name), name: rights, widget: string }
+          - { label: Privacy Policy link label, name: privacyLabel, widget: string }
+
       - name: home_cs
-        label: Úvodní stránka a FAQ (CZ)
+        label: Úvodní stránka, Zpětné vazby a FAQ (CZ)
         file: src/data/home-cs.json
         fields:
-          - { label: Krátký popis webu (hero i patička), name: tagline, widget: string }
+          - { label: Krátký popis v úvodu (Hero), name: tagline, widget: text }
           - label: Úvodní sekce (Hero)
             name: hero
             widget: object
             fields:
-              - { label: Horní štítek, name: eyebrow, widget: string, required: false }
+              - { label: Horní štítek (volitelné), name: eyebrow, widget: string, required: false }
               - { label: Hlavní nadpis, name: title, widget: string }
               - { label: Hlavní tlačítko, name: cta, widget: string }
               - { label: Vedlejší tlačítko, name: secondary, widget: string }
-          - label: Sekce O nás
+          - label: Sekce BONG znamená
             name: about
             widget: object
             fields:
               - { label: Horní štítek, name: eyebrow, widget: string, required: false }
               - { label: Nadpis, name: title, widget: string }
-              - label: Odstavce
+              - label: Odstavce (tučný text jako **b**)
                 name: text
                 widget: list
                 field: { label: Odstavec, name: paragraph, widget: text }
-          - label: Sekce Co nabízíme
-            name: offer
+              - { label: Text tlačítka (více o metodě BONG), name: cta, widget: string, required: false }
+          - label: Sekce Zpětné vazby
+            name: testimonials
             widget: object
             fields:
-              - { label: Nadpis, name: title, widget: string }
-              - label: Položky nabídky
+              - { label: Nadpis sekce, name: title, widget: string }
+              - label: Zpětné vazby účastníků
                 name: items
                 widget: list
-                summary: "{{fields.title}}"
+                summary: "{{fields.name}}"
                 fields:
-                  - { label: Nadpis položky, name: title, widget: string }
-                  - { label: Fotka (volitelné), name: image, widget: image, required: false }
-                  - { label: Popis, name: text, widget: text }
+                  - { label: Jméno, name: name, widget: string }
+                  - { label: Text zpětné vazby, name: text, widget: text }
           - label: Sekce Nejbližší akce
             name: upcoming
             widget: object
@@ -115,41 +133,41 @@ collections:
               - { label: Text tlačítka Odeslat, name: submit, widget: string }
 
       - name: home_en
-        label: Úvodní stránka a FAQ (EN)
+        label: Úvodní stránka, Zpětné vazby a FAQ (EN)
         file: src/data/home-en.json
         fields:
-          - { label: Short site description (hero & footer), name: tagline, widget: string }
+          - { label: Short description in Hero, name: tagline, widget: text }
           - label: Hero section
             name: hero
             widget: object
             fields:
-              - { label: Top label, name: eyebrow, widget: string, required: false }
+              - { label: Top label (optional), name: eyebrow, widget: string, required: false }
               - { label: Main heading, name: title, widget: string }
               - { label: Primary button, name: cta, widget: string }
               - { label: Secondary button, name: secondary, widget: string }
-          - label: About section
+          - label: BONG stands for section
             name: about
             widget: object
             fields:
               - { label: Top label, name: eyebrow, widget: string, required: false }
               - { label: Heading, name: title, widget: string }
-              - label: Paragraphs
+              - label: Paragraphs (use **b** for bold)
                 name: text
                 widget: list
                 field: { label: Paragraph, name: paragraph, widget: text }
-          - label: What we offer section
-            name: offer
+              - { label: Button label (more about BONG), name: cta, widget: string, required: false }
+          - label: Feedback section
+            name: testimonials
             widget: object
             fields:
-              - { label: Heading, name: title, widget: string }
-              - label: Offer items
+              - { label: Section heading, name: title, widget: string }
+              - label: Feedback items
                 name: items
                 widget: list
-                summary: "{{fields.title}}"
+                summary: "{{fields.name}}"
                 fields:
-                  - { label: Item title, name: title, widget: string }
-                  - { label: Photo (optional), name: image, widget: image, required: false }
-                  - { label: Description, name: text, widget: text }
+                  - { label: Name, name: name, widget: string }
+                  - { label: Feedback text, name: text, widget: text }
           - label: Upcoming events section
             name: upcoming
             widget: object
@@ -175,3 +193,101 @@ collections:
               - { label: Form heading, name: title, widget: string }
               - { label: Intro text below heading, name: text, widget: text }
               - { label: Submit button label, name: submit, widget: string }
+
+      - name: bong_cs
+        label: Stránka O metodě BONG (CZ)
+        file: src/data/bong-cs.json
+        fields:
+          - { label: Horní štítek, name: eyebrow, widget: string, required: false }
+          - { label: Nadpis stránky, name: title, widget: string }
+          - { label: Krátký úvod, name: intro, widget: text, required: false }
+          - { label: Znaky / motto (např. 身心一体), name: motto, widget: string, required: false }
+          - { label: Obsah stránky (podporuje nadpisy, odstavce, odrážky i odkazy), name: body, widget: markdown }
+
+      - name: bong_en
+        label: Stránka O metodě BONG (EN)
+        file: src/data/bong-en.json
+        fields:
+          - { label: Top label, name: eyebrow, widget: string, required: false }
+          - { label: Page heading, name: title, widget: string }
+          - { label: Short intro, name: intro, widget: text, required: false }
+          - { label: Characters / motto, name: motto, widget: string, required: false }
+          - { label: Page body, name: body, widget: markdown }
+
+      - name: about_cs
+        label: Stránka O nás (CZ)
+        file: src/data/about-cs.json
+        fields:
+          - { label: Horní štítek, name: eyebrow, widget: string, required: false }
+          - { label: Nadpis stránky, name: title, widget: string }
+          - { label: Krátký úvod, name: intro, widget: text, required: false }
+          - label: Medailonky (pořadí určí zobrazení na webu)
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Jméno / nadpis, name: title, widget: string }
+              - { label: Fotka (volitelné), name: image, widget: image, required: false }
+              - { label: Popis (podporuje odkazy ve formátu [text](url)), name: text, widget: text }
+          - label: Doplňkové fotky pod medailonky
+            name: photos
+            widget: list
+            required: false
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: Fotka, name: image, widget: image }
+              - { label: Popisek (alt text), name: alt, widget: string, required: false }
+
+      - name: about_en
+        label: Stránka O nás (EN)
+        file: src/data/about-en.json
+        fields:
+          - { label: Top label, name: eyebrow, widget: string, required: false }
+          - { label: Page heading, name: title, widget: string }
+          - { label: Short intro, name: intro, widget: text, required: false }
+          - label: Profiles (order defines display order)
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Name / heading, name: title, widget: string }
+              - { label: Photo (optional), name: image, widget: image, required: false }
+              - { label: Description (supports [text](url) links), name: text, widget: text }
+          - label: Additional photos below profiles
+            name: photos
+            widget: list
+            required: false
+            summary: "{{fields.alt}}"
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Caption (alt text), name: alt, widget: string, required: false }
+
+      - name: gallery_cs
+        label: Galerie Podívej se (CZ)
+        file: src/data/gallery-cs.json
+        fields:
+          - { label: Horní štítek, name: eyebrow, widget: string, required: false }
+          - { label: Nadpis stránky, name: title, widget: string }
+          - { label: Krátký úvod, name: intro, widget: text, required: false }
+          - label: Fotografie
+            name: photos
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: Fotka, name: image, widget: image }
+              - { label: Popisek (volitelné), name: caption, widget: string, required: false }
+
+      - name: gallery_en
+        label: Galerie Podívej se (EN)
+        file: src/data/gallery-en.json
+        fields:
+          - { label: Top label, name: eyebrow, widget: string, required: false }
+          - { label: Page heading, name: title, widget: string }
+          - { label: Short intro, name: intro, widget: text, required: false }
+          - label: Photos
+            name: photos
+            widget: list
+            summary: "{{fields.caption}}"
+            fields:
+              - { label: Photo, name: image, widget: image }
+              - { label: Caption (optional), name: caption, widget: string, required: false }

@@ -1,5 +1,13 @@
 import homeCs from '../data/home-cs.json';
 import homeEn from '../data/home-en.json';
+import aboutCs from '../data/about-cs.json';
+import aboutEn from '../data/about-en.json';
+import bongCs from '../data/bong-cs.json';
+import bongEn from '../data/bong-en.json';
+import galleryCs from '../data/gallery-cs.json';
+import galleryEn from '../data/gallery-en.json';
+import footerCs from '../data/footer-cs.json';
+import footerEn from '../data/footer-en.json';
 import contactData from '../data/contact.json';
 
 export type Lang = 'cs' | 'en';
@@ -10,14 +18,20 @@ export const contact = contactData;
 export const routes = {
   cs: {
     home: '/cs/',
+    bong: '/cs/o-metode-bong/',
+    about: '/cs/o-nas/',
     events: '/cs/akce/',
+    gallery: '/cs/podivej-se/',
     contact: '/cs/kontakty/',
     thanks: '/cs/dekujeme/',
     privacy: '/cs/ochrana-osobnich-udaju/',
   },
   en: {
     home: '/en/',
+    bong: '/en/bong-method/',
+    about: '/en/about/',
     events: '/en/events/',
+    gallery: '/en/gallery/',
     contact: '/en/contact/',
     thanks: '/en/thank-you/',
     privacy: '/en/privacy-policy/',
@@ -47,19 +61,26 @@ export function formatDate(date: Date, lang: Lang): string {
   }).format(date);
 }
 
-const LOREM =
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
-
 export const ui = {
   cs: {
     siteName: 'Zen v pohybu',
     tagline: homeCs.tagline,
-    nav: { home: 'Domů', events: 'Akce', contact: 'Kontakty' },
+    nav: {
+      home: 'Domů',
+      bong: 'O metodě BONG',
+      about: 'O nás',
+      events: 'Akce',
+      gallery: 'Podívej se',
+      contact: 'Ozvi se',
+    },
     menu: 'Menu',
     switchLang: 'Switch to English',
     hero: homeCs.hero,
     about: homeCs.about,
-    offer: homeCs.offer,
+    aboutPage: aboutCs,
+    bongPage: bongCs,
+    galleryPage: galleryCs,
+    testimonials: homeCs.testimonials,
     upcoming: homeCs.upcoming,
     faq: homeCs.faq,
     question: {
@@ -88,7 +109,7 @@ export const ui = {
       submit: 'Přihlásit se',
     },
     contact: {
-      title: 'Kontakty',
+      title: 'Ozvi se',
       intro: 'Máš dotaz k lekcím nebo workshopu? Rádi se ti ozveme.',
       email: 'E-mail',
       phone: 'Telefon',
@@ -97,7 +118,7 @@ export const ui = {
       ico: 'IČO',
     },
     privacy: {
-      link: 'Zásady ochrany osobních údajů',
+      link: footerCs.privacyLabel,
       noticeBefore: 'Odesláním formuláře berete na vědomí ',
       noticeAfter: '.',
     },
@@ -106,17 +127,27 @@ export const ui = {
       text: 'Tvoje zpráva byla úspěšně odeslána. Brzy se ti ozveme.',
       back: 'Zpět na úvod',
     },
-    footer: { rights: 'Všechna práva vyhrazena.' },
+    footer: footerCs,
   },
   en: {
     siteName: 'Zen in Motion',
     tagline: homeEn.tagline,
-    nav: { home: 'Home', events: 'Events', contact: 'Contact' },
+    nav: {
+      home: 'Home',
+      bong: 'BONG method',
+      about: 'About us',
+      events: 'Events',
+      gallery: 'Gallery',
+      contact: 'Get in touch',
+    },
     menu: 'Menu',
     switchLang: 'Přepnout do češtiny',
     hero: homeEn.hero,
     about: homeEn.about,
-    offer: homeEn.offer,
+    aboutPage: aboutEn,
+    bongPage: bongEn,
+    galleryPage: galleryEn,
+    testimonials: homeEn.testimonials,
     upcoming: homeEn.upcoming,
     faq: homeEn.faq,
     question: {
@@ -145,7 +176,7 @@ export const ui = {
       submit: 'Sign up',
     },
     contact: {
-      title: 'Contact',
+      title: 'Get in touch',
       intro: 'Have a question about classes or a workshop? We would love to hear from you.',
       email: 'Email',
       phone: 'Phone',
@@ -154,7 +185,7 @@ export const ui = {
       ico: 'ID No. (IČO)',
     },
     privacy: {
-      link: 'Privacy Policy',
+      link: footerEn.privacyLabel,
       noticeBefore: 'By submitting this form, you acknowledge our ',
       noticeAfter: '.',
     },
@@ -163,7 +194,7 @@ export const ui = {
       text: 'Your message has been sent successfully. We will get back to you soon.',
       back: 'Back to home',
     },
-    footer: { rights: 'All rights reserved.' },
+    footer: footerEn,
   },
 } as const;
 

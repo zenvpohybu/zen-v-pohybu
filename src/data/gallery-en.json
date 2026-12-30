@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Gallery",
+  "title": "Take a look",
+  "intro": "A glimpse into our practice, gatherings, and the mountains of Wuyishan.",
+  "photos": [
+    {
+      "image": "/images/hero-wuyi.jpg",
+      "caption": "Misty mountains and tea terraces in Wuyishan National Park"
+    },
+    {
+      "image": "/images/pohyb-u-reky.jpg",
+      "caption": "Movement practice by a mountain river"
+    },
+    {
+      "image": "/images/meditace-srub.jpg",
+      "caption": "Group meditation in a wooden room"
+    },
+    {
+      "image": "/images/wuyishan-pavilon.jpg",
+      "caption": "Wuyishan National Park"
+    }
+  ]
+}

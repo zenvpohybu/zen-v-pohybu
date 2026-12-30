@@ -1,0 +1,23 @@
+{
+  "eyebrow": "Galerie",
+  "title": "Podívej se",
+  "intro": "Nahlédnutí do našich cvičení, společných setkání a prostředí hor ve Wu-i.",
+  "photos": [
+    {
+      "image": "/images/hero-wuyi.jpg",
+      "caption": "Mlžné hory a čajové terasy v Národním parku Wu-i"
+    },
+    {
+      "image": "/images/pohyb-u-reky.jpg",
+      "caption": "Cvičení v pohybu u horské řeky"
+    },
+    {
+      "image": "/images/meditace-srub.jpg",
+      "caption": "Společná meditace v dřevěné místnosti"
+    },
+    {
+      "image": "/images/wuyishan-pavilon.jpg",
+      "caption": "Národní park Wu-i (Wuyishan)"
+    }
+  ]
+}
